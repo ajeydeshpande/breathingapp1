@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hyper - 6 Rounds</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    h1 { color: #c62828; }
+    #round { font-size: 22px; margin: 10px; }
+    #timer { font-size: 28px; margin: 20px; font-weight: bold; }
+    .btn {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #c62828;
+      color: white;
+      cursor: pointer;
+    }
+    .btn:hover { background: #8e0000; }
+  </style>
+</head>
+<body>
+  <h1>Hyperventilation + Breath Hold</h1>
+  <div id="round">Round 1/6</div>
+  <p>Breathe fast and shallow for <b>30 seconds</b>. Then, <b>hold your breath as long as possible</b>.</p>
+
+  <div id="timer">00:30</div>
+
+  <button class="btn" onclick="skip()">Skip</button>
+  <button id="stopBtn" class="btn" style="display:none;" onclick="stopHold()">Stop</button>
+
+  <br><br>
+  <a href="meditation.html"><button id="nextBtn" class="btn" style="display:none;">Next → Meditation in Chaos</button></a>
+
+  <script>
+    const totalRounds = 6;
+    let currentRound = 1;
+
+    let hyperTime = 30;
+    let holdTime = 0;
+    let hyperInterval, holdInterval;
+    let holding = false;
+
+    let results = JSON.parse(localStorage.getItem("breathResults")) || [];
+
+    const roundEl = document.getElementById("round");
+    const timerEl = document.getElementById("timer");
+    const stopBtn = document.getElementById("stopBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function updateTimer(text) { timerEl.textContent = text; }
+
+    function startHyper() {
+      hyperTime = 30;
+      holdTime = 0;
+      updateTimer("00:30");
+      stopBtn.style.display = "none";
+      hyperInterval = setInterval(() => {
+        hyperTime--;
+        let sec = hyperTime < 10 ? "0" + hyperTime : hyperTime;
+        updateTimer("00:" + sec);
+        if (hyperTime <= 0) {
+          clearInterval(hyperInterval);
+          startHold();
+        }
+      }, 1000);
+    }
+
+    function startHold() {
+      holding = true;
+      stopBtn.style.display = "inline-block";
+      holdInterval = setInterval(() => {
+        holdTime++;
+        let min = Math.floor(holdTime / 60);
+        let sec = holdTime % 60;
+        updateTimer((min < 10 ? "0" : "") + min + ":" + (sec < 10 ? "0" : "") + sec);
+      }, 1000);
+    }
+
+    function stopHold() {
+      if (holding) {
+        clearInterval(holdInterval);
+        holding = false;
+        results.push(holdTime);
+        localStorage.setItem("breathResults", JSON.stringify(results));
+
+        if (currentRound < totalRounds) {
+          currentRound++;
+          roundEl.textContent = `Round ${currentRound}/6`;
+          startHyper();
+        } else {
+          updateTimer("🎉 Round 6 complete!");
+          stopBtn.style.display = "none";
+          nextBtn.style.display = "inline-block";
+        }
+      }
+    }
+
+    function skip() {
+      clearInterval(hyperInterval);
+      clearInterval(holdInterval);
+      holding = false;
+      results.push(0); // record skipped as 0 seconds
+      localStorage.setItem("breathResults", JSON.stringify(results));
+
+      if (currentRound < totalRounds) {
+        currentRound++;
+        roundEl.textContent = `Round ${currentRound}/6`;
+        startHyper();
+      } else {
+        updateTimer("Skipped Round 6!");
+        stopBtn.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+    }
+
+    // Start automatically
+    startHyper();
+  </script>
+</body>
+</html>

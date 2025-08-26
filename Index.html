@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Breathing Journey - Welcome</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background: linear-gradient(to bottom, #e0f7fa, #ffffff); padding: 40px; }
+    h1 { color: #0288d1; }
+    p { font-size: 18px; color: #333; }
+    .btn { padding: 15px 30px; margin: 20px; font-size: 18px; border: none; border-radius: 25px; background: #0288d1; color: white; cursor: pointer; transition: 0.3s; }
+    .btn:hover { background: #0277bd; }
+    .progress { width: 100%; background: #ddd; height: 20px; border-radius: 10px; margin-bottom: 20px; }
+    .progress-bar { height: 100%; background: #0288d1; border-radius: 10px; width: 8%; }
+  </style>
+</head>
+<body>
+  <!-- Progress bar: Step 1 of 12 -->
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
+
+  <h1>Welcome to Your Breathing Journey</h1>
+  <p>This guided practice, inspired by Milind Halbe, will help you breathe deeply, calm your mind, and improve your health over time.</p>
+  <p>When you are ready, click below to begin with a short <strong>Om Chant</strong>.</p>
+  <p><em>Next: Om Chant</em></p>
+
+  <a href="om.html"><button class="btn">Start</button></a>
+
+  <audio id="bgmusic" src="piano.mp3" autoplay loop></audio>
+  <div>
+    <button onclick="toggleMusic()" class="btn">Toggle Music</button>
+  </div>
+
+  <script>
+    function toggleMusic() {
+      const music = document.getElementById("bgmusic");
+      if (music.paused) music.play();
+      else music.pause();
+    }
+  </script>
+</body>
+</html>

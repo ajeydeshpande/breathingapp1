@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Congratulations</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background: linear-gradient(to bottom, #e1f5fe, #ffffff); padding: 40px; }
+    h1 { color: #0277bd; font-size: 36px; }
+    p { font-size: 18px; color: #333; }
+    .btn { padding: 12px 25px; margin: 10px; font-size: 16px; border: none; border-radius: 25px; background: #0277bd; color: white; cursor: pointer; transition: 0.3s; }
+    .btn:hover { background: #01579b; }
+    .progress { width: 100%; background: #ddd; height: 20px; border-radius: 10px; margin-bottom: 20px; }
+    .progress-bar { height: 100%; background: #0277bd; border-radius: 10px; width: 100%; }
+    .results { margin: 30px auto; text-align: left; max-width: 400px; font-size: 18px; background: #f0faff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .results h2 { color: #0277bd; }
+  </style>
+</head>
+<body>
+  <!-- Progress bar: Step 12 of 12 -->
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
+
+  <h1>🎉 Congratulations 🎉</h1>
+  <p>You have completed the full breathing journey with Milind Halbe’s method.</p>
+
+  <div class="results">
+    <h2>Your Breath-Hold Results</h2>
+    <ul id="resultsList"></ul>
+  </div>
+
+  <a href="index.html"><button class="btn">Restart Program</button></a>
+
+  <audio id="bgmusic" src="piano.mp3" autoplay loop></audio>
+  <div style="margin-top:20px;">
+    <button onclick="toggleMusic()" class="btn">Toggle Music</button>
+  </div>
+
+  <script>
+    function toggleMusic() {
+      const music = document.getElementById("bgmusic");
+      if (music.paused) music.play();
+      else music.pause();
+    }
+
+    // Load breath-hold results from localStorage
+    const resultsList = document.getElementById("resultsList");
+    const results = JSON.parse(localStorage.getItem("breathResults")) || [];
+
+    if (results.length === 0) {
+      resultsList.innerHTML = "<li>No breath-hold data recorded.</li>";
+    } else {
+      results.forEach((sec, i) => {
+        const li = document.createElement("li");
+        li.textContent = `Round ${i+1}: ${sec} seconds`;
+        resultsList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

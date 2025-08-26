@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Left Nostril Breathing</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    h1 { color: #1565c0; }
+    #timer { font-size: 28px; margin: 20px; font-weight: bold; }
+    .btn {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #1565c0;
+      color: white;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0d47a1; }
+  </style>
+</head>
+<body>
+  <h1>Left Nostril Breathing</h1>
+  <p>Close your right nostril with your thumb.  
+     Breathe slowly through your left nostril for <b>3 minutes</b>.</p>
+  <p>Next: <b>Right Nostril Breathing</b></p>
+
+  <div id="timer">03:00</div>
+
+  <button class="btn" onclick="pauseTimer()">Pause</button>
+  <button class="btn" onclick="resumeTimer()">Resume</button>
+  <button class="btn" onclick="skip()">Skip</button>
+
+  <br><br>
+  <a href="rh.html"><button id="nextBtn" class="btn" style="display:none;">Next → Right Nostril Breathing</button></a>
+
+  <script>
+    let timeLeft = 180;
+    let timerId;
+    let isPaused = false;
+
+    function updateTimer() {
+      let min = Math.floor(timeLeft / 60);
+      let sec = timeLeft % 60;
+      document.getElementById("timer").textContent =
+        (min < 10 ? "0" : "") + min + ":" + (sec < 10 ? "0" : "") + sec;
+    }
+
+    function tick() {
+      if (!isPaused && timeLeft > 0) {
+        timeLeft--;
+        updateTimer();
+      }
+      if (timeLeft <= 0) {
+        clearInterval(timerId);
+        document.getElementById("nextBtn").style.display = "inline-block";
+      }
+    }
+
+    function pauseTimer() { isPaused = true; }
+    function resumeTimer() { isPaused = false; }
+    function skip() {
+      clearInterval(timerId);
+      document.getElementById("timer").textContent = "Skipped";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    updateTimer();
+    timerId = setInterval(tick, 1000);
+  </script>
+</body>
+</html>

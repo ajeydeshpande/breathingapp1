@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pre Warm-Up (Both Nostrils)</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background: linear-gradient(to bottom, #e8f5e9, #ffffff); padding: 40px; }
+    h1 { color: #2e7d32; }
+    p { font-size: 18px; color: #333; }
+    .btn { padding: 12px 25px; margin: 5px; font-size: 16px; border: none; border-radius: 25px; background: #2e7d32; color: white; cursor: pointer; transition: 0.3s; }
+    .btn:hover { background: #1b5e20; }
+    .progress { width: 100%; background: #ddd; height: 20px; border-radius: 10px; margin-bottom: 20px; }
+    .progress-bar { height: 100%; background: #2e7d32; border-radius: 10px; width: 25%; }
+    .time { font-size: 40px; margin: 20px; color: #2e7d32; }
+  </style>
+</head>
+<body>
+  <!-- Progress bar: Step 3 of 12 -->
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
+
+  <h1>Pre Warm-Up (Both Nostrils)</h1>
+  <p>For the next 3 minutes, breathe slowly and deeply through both nostrils.  
+     Let your breath become smooth and relaxed as you prepare for focused exercises.</p>
+  <p><em>Next: Left Nostril Breathing</em></p>
+
+  <div class="time" id="timer">03:00</div>
+
+  <div>
+    <button id="pauseBtn" class="btn">Pause</button>
+    <button id="resumeBtn" class="btn">Resume</button>
+    <button id="restartBtn" class="btn">Restart</button>
+    <button id="skipBtn" class="btn">Skip</button>
+    <a id="nextBtn" href="lh.html" style="display:none;">
+      <button class="btn">Next</button>
+    </a>
+  </div>
+
+  <audio id="bgmusic" src="piano.mp3" autoplay loop></audio>
+  <div style="margin-top:20px;">
+    <button onclick="toggleMusic()" class="btn">Toggle Music</button>
+  </div>
+
+  <script>
+    let seconds = 180;
+    let countdown;
+    const timer = document.getElementById("timer");
+    const nextBtn = document.getElementById("nextBtn");
+    const skipBtn = document.getElementById("skipBtn");
+
+    function updateDisplay() {
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      timer.textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      countdown = setInterval(() => {
+        seconds--;
+        updateDisplay();
+        if (seconds <= 0) {
+          clearInterval(countdown);
+          nextBtn.style.display = "inline";
+          skipBtn.style.display = "none";
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() { clearInterval(countdown); }
+    function resumeTimer() { startTimer(); }
+    function restartTimer() {
+      clearInterval(countdown);
+      seconds = 180;
+      updateDisplay();
+      startTimer();
+    }
+
+    document.getElementById("pauseBtn").addEventListener("click", pauseTimer);
+    document.getElementById("resumeBtn").addEventListener("click", resumeTimer);
+    document.getElementById("restartBtn").addEventListener("click", restartTimer);
+    document.getElementById("skipBtn").addEventListener("click", () => {
+      clearInterval(countdown);
+      nextBtn.style.display = "inline";
+      skipBtn.style.display = "none";
+    });
+
+    function toggleMusic() {
+      const music = document.getElementById("bgmusic");
+      if (music.paused) music.play();
+      else music.pause();
+    }
+
+    // Start on load
+    updateDisplay();
+    startTimer();
+  </script>
+</body>
+</html>
